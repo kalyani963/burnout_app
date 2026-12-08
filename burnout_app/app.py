@@ -10,9 +10,11 @@ st.set_page_config(page_title="Employee Burnout Predictor", layout="centered")
 # Load the saved scaler and model
 @st.cache_resource
 def load_artifacts():
-    # Modify these paths if your files are stored elsewhere
-    scaler_path = '../models/scaler.pkl'
-    model_path = '../models/model.pkl'
+    # Modify these paths if your files are stored elsewhere'
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+
+    scaler_path = os.path.join(base_dir, "models", "scaler.pkl")
+    model_path = os.path.join(base_dir, "models", "model.pkl")
     
     with open(scaler_path, 'rb') as f:
         scaler = pickle.load(f)
