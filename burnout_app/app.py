@@ -45,8 +45,8 @@ if artifacts_loaded:
             
         with col2:
             designation = st.slider("Designation (0-5 Level)", min_value=0, max_value=5, value=2, step=1)
-            resource_allocation = st.slider("Resource Allocation (1-10 hours/tasks)", min_value=1.0, max_value=10.0, value=4.0, step=0.5)
-            mental_fatigue = st.slider("Mental Fatigue Score (0-10)", min_value=0.0, max_value=10.0, value=5.0, step=0.1)
+            resource_allocation = st.slider("Workload (1-10)", min_value=1.0, max_value=10.0, value=4.0, step=0.5)
+            mental_fatigue = st.slider("Stress Level (0-10)", min_value=0.0, max_value=10.0, value=5.0, step=0.1)
             
         submit_button = st.form_submit_button("Predict Burn Rate")
 
@@ -85,3 +85,4 @@ if artifacts_loaded:
             st.warning(f"Predicted Burn Rate: **{predicted_burn_rate:.2f} ({percentage:.1f}%)** - Moderate Risk. Monitor workload.")
         else:
             st.error(f"Predicted Burn Rate: **{predicted_burn_rate:.2f} ({percentage:.1f}%)** - High Risk! Intervention recommended.")
+            
